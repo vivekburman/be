@@ -52,15 +52,28 @@ is closer to how a real interviewer evaluates a schema-design answer: they
 care about the structure and your reasoning, not whether you happened to name
 a column exactly the way they would have.
 
-## What's here so far
+## What's here
+
+All 6 stages of the roadmap are built out — 25 questions total. See
+[ROADMAP.md](ROADMAP.md) for the concepts behind each stage.
 
 - **Stage 1 — Normalization & Keys** (one-to-many with a proper foreign key,
   choosing `ON DELETE` behavior, many-to-many via a junction table with a
   composite primary key, case-insensitive uniqueness via an expression index,
   4 questions)
-
-More stages are planned — see [ROADMAP.md](ROADMAP.md) for what's coming
-(hierarchies/trees, polymorphic associations, soft deletes & audit columns,
-indexing driven by query patterns, and real-world system-design-style
-schemas). They'll get built out incrementally, the same way `sql/` and
-`java-cp/` were.
+- **Stage 2 — Hierarchies & Self-Referencing Data** (adjacency list with a
+  nullable self-reference, a closure table, a materialized path, sibling
+  uniqueness in a tree, 4 questions)
+- **Stage 3 — Polymorphic & Flexible Associations** (exclusive-arc tables
+  with 2 and 3 target types, a supertype/subtype split, legitimate `jsonb`
+  use for variable attributes, 4 questions)
+- **Stage 4 — Soft Deletes, Audit & Versioning** (partial unique indexes
+  around `deleted_at`, a trigger-maintained `updated_at`, an append-only
+  version history table, combining `created_by`/soft-delete/scoped
+  uniqueness, 4 questions)
+- **Stage 5 — Designing for Query Patterns** (a deliberately denormalized
+  column, a composite index chosen for a specific query shape, a rollup
+  table, sharded counters to avoid hot-row contention, 4 questions)
+- **Stage 6 — Real-World System Design Schemas** (a URL shortener, a
+  fixed-window rate limiter, a chat app, a ride-hailing trip log, a
+  notification system, 5 questions)

@@ -29,7 +29,7 @@ explanation is usually most of what an interviewer is actually listening for.
 
 ---
 
-## Stage 2 — Hierarchies & Self-Referencing Data (planned)
+## Stage 2 — Hierarchies & Self-Referencing Data
 - Adjacency list (`parent_id` self-FK) vs. when you'd reach for a closure
   table or materialized path instead, and the tradeoffs of each
 - Org charts, category trees, threaded comments
@@ -37,9 +37,11 @@ explanation is usually most of what an interviewer is actually listening for.
   level — full cycle prevention usually needs a trigger, which is out of
   scope here but worth knowing about)
 
+**Practice:** the 4 questions in `questions/02-hierarchies-and-self-reference/`.
+
 ---
 
-## Stage 3 — Polymorphic & Flexible Associations (planned)
+## Stage 3 — Polymorphic & Flexible Associations
 - The "polymorphic association" anti-pattern (a single `commentable_id` +
   `commentable_type` column pair with no real foreign key) and why it breaks
   referential integrity
@@ -48,9 +50,12 @@ explanation is usually most of what an interviewer is actually listening for.
 - When a `jsonb` column is a legitimate design choice vs. a way to avoid
   modeling the data properly
 
+**Practice:** the 4 questions in
+`questions/03-polymorphic-and-flexible-associations/`.
+
 ---
 
-## Stage 4 — Soft Deletes, Audit & Versioning (planned)
+## Stage 4 — Soft Deletes, Audit & Versioning
 - Soft deletes (`deleted_at`) and what they cost you (every query needs a
   filter, unique constraints need to account for "deleted" rows, FKs still
   point at "deleted" parents)
@@ -58,23 +63,30 @@ explanation is usually most of what an interviewer is actually listening for.
   accurate without relying on the application to remember
 - Append-only history/versioning tables vs. mutating a row in place
 
+**Practice:** the 4 questions in
+`questions/04-soft-deletes-audit-and-versioning/`.
+
 ---
 
-## Stage 5 — Designing for Query Patterns (planned)
+## Stage 5 — Designing for Query Patterns
 - Letting the read patterns you expect (not just "what's normalized") inform
   denormalization, redundant columns, and summary/rollup tables
 - Where an index belongs as part of the *design* conversation, not an
   afterthought bolted on after the schema ships
 - Recognizing when a design will create hot rows/contention under write load
 
+**Practice:** the 4 questions in `questions/05-designing-for-query-patterns/`.
+
 ---
 
-## Stage 6 — Real-World System Design Schemas (planned)
+## Stage 6 — Real-World System Design Schemas
 - End-to-end scenarios of the kind that show up in "design the database for
   X" interview questions: a URL shortener, a rate limiter, a simple chat
   app, a ride-hailing trip log, a notification system
 - Practice scoping the schema to the question actually asked, instead of
   modeling every entity you can think of
+
+**Practice:** the 5 questions in `questions/06-real-world-system-design/`.
 
 ---
 
