@@ -1,0 +1,5 @@
+1
+5
+2
+POP_FRONT
+PUSH_BACK 9

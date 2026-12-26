@@ -1,0 +1,4 @@
+ab FOUND
+ac FOUND
+abcd NOT_FOUND
+ad NOT_FOUND

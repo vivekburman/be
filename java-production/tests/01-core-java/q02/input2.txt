@@ -1,0 +1,3 @@
+STR
+4
+banana apple cherry date

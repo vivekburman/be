@@ -1,0 +1,5 @@
+wishlist_id,integer,NO,nextval('scratch_wishlists_wishlist_id_seq'::regclass)
+customer_id,integer,NO,
+product_id,integer,NO,
+note,text,YES,
+added_on,date,NO,CURRENT_DATE

@@ -1,0 +1,43 @@
+# Reference only -- not installed by anything in this repo. Shows the
+# shape of running the fat jar as a systemd service on a plain VM,
+# without a container orchestrator: a VM-based alternative to the
+# docker-compose.yml app service above, included for comparison, not run.
+#
+# Install (on a real Linux host, not here):
+#   sudo cp task-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now task-api
+#
+# What systemd gives you that "java -jar app.jar &" doesn't:
+#   - Restart=on-failure: the process comes back up after a crash, with
+#     RestartSec giving it a moment before retrying (rather than tight-
+#     looping on a fast-crashing process).
+#   - It starts automatically on boot (`enable`), and `systemctl status`/
+#     `journalctl -u task-api` give you its state and logs without having
+#     to track a PID file by hand.
+#   - It runs as its own unprivileged user, not root.
+#
+# What it does NOT give you that an orchestrator (Kubernetes, a Docker
+# Compose stack, a managed container service) does: scheduling this
+# service across a FLEET of machines, rolling updates across replicas,
+# or restarting a whole dependency graph together -- systemd supervises
+# one process on one host. For one service on one box, systemd is the
+# simpler, sufficient tool; past "more than one host" or "more than one
+# service that need to be deployed and scaled together," reach for an
+# orchestrator instead.
+[Unit]
+Description=Task API
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=task-api
+WorkingDirectory=/opt/task-api
+ExecStart=/usr/bin/java -jar /opt/task-api/app.jar
+Environment=SPRING_PROFILES_ACTIVE=prod
+Environment=DB_PASSWORD=change-me-in-production
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

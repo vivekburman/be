@@ -1,0 +1,4 @@
+oath FOUND
+pea NOT_FOUND
+eat FOUND
+rain NOT_FOUND

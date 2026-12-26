@@ -1,0 +1,2 @@
+{"name":"Bob","age":25,"city":"LA"}
+Bob 25 LA

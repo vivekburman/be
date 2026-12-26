@@ -1,0 +1,6 @@
+LOG_CLOSED
+OK 70.00
+LOG_CLOSED
+FAIL insufficient funds
+LOG_CLOSED
+OK 20.00

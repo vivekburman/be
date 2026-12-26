@@ -1,0 +1,90 @@
+# Stage 7: application.yml instead of application.properties -- same
+# settings, nested by structure instead of dot-joined keys. Shared across
+# every profile; application-dev.yml / application-prod.yml (activated
+# with --spring.profiles.active=dev|prod) add or override on top of this.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5545/java_production
+    username: practice
+    # ${VAR:default} is a property placeholder: Spring Boot resolves it
+    # from an actual environment variable DB_PASSWORD if one is set
+    # (env vars always win over a file like this one), falling back to
+    # "practice" otherwise -- so a real deployment overrides the secret
+    # without touching this file, and the default still works for local
+    # development out of the box.
+    password: ${DB_PASSWORD:practice}
+    hikari:
+      # HikariCP is Spring Boot's default connection pool whenever
+      # spring-boot-starter-data-jpa is on the classpath -- nothing extra
+      # to add here to get pooling; these just make its behavior explicit
+      # instead of relying on defaults you can't see.
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      # Flyway (not Hibernate's ddl-auto) owns the schema -- see
+      # src/main/resources/db/migration/. Hibernate only ever validates
+      # that the entity mapping matches what Flyway already created; it
+      # never changes the schema itself.
+      ddl-auto: validate
+    open-in-view: false
+  # Stage 10: wait for in-flight requests to finish (up to the timeout
+  # below) instead of cutting them off when the process receives SIGTERM
+  # -- what a container orchestrator sends on a routine redeploy, not just
+  # a crash. Without this, a request mid-flight when the container is
+  # told to stop just gets dropped.
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Actuator's endpoints are opt-in beyond health; prometheus feeds
+        # a real Prometheus server's scraper, metrics is for ad hoc
+        # inspection, and resilience4j's own endpoints below report
+        # circuit breaker / retry state.
+        include: health, info, metrics, prometheus, circuitbreakers, retries
+  endpoint:
+    health:
+      # Exposes /actuator/health/liveness and /actuator/health/readiness
+      # as separate health groups -- what a Kubernetes-style liveness
+      # probe (is the process alive at all?) and readiness probe (can it
+      # actually serve traffic right now, e.g. is the database reachable?)
+      # check. Spring Boot wires the DataSource health check into
+      # readiness automatically once a DataSource bean exists.
+      probes:
+        enabled: true
+      show-details: always
+
+resilience4j:
+  retry:
+    instances:
+      auditService:
+        max-attempts: 3
+        wait-duration: 200ms
+  circuitbreaker:
+    instances:
+      auditService:
+        # Of the last 10 calls, 50%+ failing opens the circuit: further
+        # calls fail immediately (hitting the fallback, no attempt made)
+        # for wait-duration-in-open-state, then a few are let through
+        # (permitted-number-of-calls-in-half-open-state) to test whether
+        # the downstream has recovered before fully closing again.
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+
+logging:
+  pattern:
+    # %X{correlationId} reads the current request's correlation id out of
+    # SLF4J's MDC (see CorrelationIdFilter) -- every log line written
+    # while handling a request carries the same id, including lines from
+    # framework code, not just our own. ":-no-correlation-id" is the
+    # fallback shown for a log line written outside any request (e.g.
+    # during startup).
+    console: "%d{HH:mm:ss.SSS} %-5level [%X{correlationId:-no-correlation-id}] %logger{36} - %msg%n"

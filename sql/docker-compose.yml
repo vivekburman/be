@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: sql_practice_db
+    environment:
+      POSTGRES_USER: practice
+      POSTGRES_PASSWORD: practice
+      POSTGRES_DB: practice
+    ports:
+      - "5544:5432"
+    volumes:
+      - sql_practice_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U practice -d practice"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  sql_practice_data:

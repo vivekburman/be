@@ -1,0 +1,1 @@
+idx_orders_cancelled,CREATE INDEX idx_orders_cancelled ON public.orders USING btree (order_id) WHERE (status = 'cancelled'::text)

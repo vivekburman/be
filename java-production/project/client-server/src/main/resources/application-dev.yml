@@ -1,0 +1,8 @@
+# Activate with: mvn spring-boot:run -Dspring-boot.run.profiles=dev
+# (or java -jar ... --spring.profiles.active=dev)
+server:
+  port: 8081
+
+logging:
+  level:
+    com.practice.taskapi: DEBUG

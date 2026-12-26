@@ -1,0 +1,5 @@
+alice 90
+carol 90
+bob 85
+erin 85
+dave 70

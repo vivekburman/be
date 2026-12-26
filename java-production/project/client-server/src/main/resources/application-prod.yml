@@ -1,0 +1,9 @@
+# Activate with: mvn spring-boot:run -Dspring-boot.run.profiles=prod
+# (or java -jar ... --spring.profiles.active=prod)
+server:
+  port: 8080
+
+logging:
+  level:
+    root: WARN
+    com.practice.taskapi: INFO

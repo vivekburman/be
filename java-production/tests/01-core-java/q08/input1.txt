@@ -1,0 +1,4 @@
+3
+PHYSICAL Widget 2 10.0 1.5
+DIGITAL Ebook 1 15.0
+PHYSICAL Gadget 1 50.0 0.5

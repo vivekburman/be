@@ -1,0 +1,1 @@
+-- manual lab, not auto-graded -- see questions/10-postgres-specific/q10.md for the COPY walkthrough

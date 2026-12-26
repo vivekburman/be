@@ -1,0 +1,1 @@
+chk_products_price_positive,CHECK ((price > (0)::numeric))

@@ -1,0 +1,1 @@
+-- manual lab, not auto-graded -- see questions/11-admin-psql/q07.md for the walkthrough

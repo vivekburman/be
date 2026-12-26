@@ -1,0 +1,1 @@
+idx_customers_email_lower,CREATE INDEX idx_customers_email_lower ON public.customers USING btree (lower(email))

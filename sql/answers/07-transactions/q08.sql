@@ -1,0 +1,1 @@
+-- manual lab, not auto-graded -- see questions/07-transactions/q08.md for the two-terminal walkthrough

@@ -1,0 +1,1 @@
+idx_products_attributes_gin,CREATE INDEX idx_products_attributes_gin ON public.products USING gin (attributes)

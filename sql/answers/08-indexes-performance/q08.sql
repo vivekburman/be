@@ -1,0 +1,1 @@
+-- manual lab, not auto-graded -- see questions/08-indexes-performance/q08.md for the EXPLAIN walkthrough

@@ -1,0 +1,5 @@
+4
+Alice,Engineering,100
+Bob,Sales,50
+Carol,Engineering,200
+Dave,Sales,70

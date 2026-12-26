@@ -1,0 +1,10 @@
+4
+apple
+app
+application
+banana
+4
+app
+ban
+appl
+xyz

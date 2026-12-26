@@ -1,0 +1,1 @@
+idx_orders_customer_id,CREATE INDEX idx_orders_customer_id ON public.orders USING btree (customer_id)

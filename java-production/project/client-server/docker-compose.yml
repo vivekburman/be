@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: java_production_db
+    environment:
+      POSTGRES_USER: practice
+      POSTGRES_PASSWORD: practice
+      POSTGRES_DB: java_production
+    ports:
+      - "5545:5432"
+    volumes:
+      - java_production_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U practice -d java_production"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Stage 9: the app itself, built from the Dockerfile in this directory.
+  # `docker compose up --build` now brings up the whole stack -- the
+  # capstone's "docker compose up" requirement, a few stages early.
+  app:
+    build: .
+    container_name: java_production_app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Overrides application.yml's spring.datasource.url: inside this
+      # compose network, the database is reachable by its service name
+      # ("postgres") on Postgres's own port 5432, not "localhost:5545"
+      # (that mapping only exists for the host machine). Same mechanism
+      # Stage 7's ${DB_PASSWORD:practice} placeholder relies on --
+      # environment variables override application.yml.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/java_production
+    ports:
+      - "8080:8080"
+
+volumes:
+  java_production_data:
